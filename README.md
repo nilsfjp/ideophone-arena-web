@@ -1,19 +1,26 @@
 # Ideophone Arena Web
 
-React, Vite, and TypeScript frontend for Ideophone Arena.
+React, Vite, and TypeScript frontend for **Ideophone Arena**, the companion
+client to [`ideophone-arena-api`](https://github.com/nilsfjp/ideophone-arena-api):
+a gamified 2AFC experiment grown out of an MA thesis on Japanese ideophones
+and script iconicity.
+
+Like the backend, this repository is a **finished course instrument** and is
+feature-frozen (defect and compliance fixes only, never publicly deployed).
+It stays as the thesis-faithful frontend reference implementation.
 
 ## Development
 
 Install dependencies:
 
 ```bash
-npm install
+pnpm install --frozen-lockfile
 ```
 
 Start the Vite development server:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The development server runs at:
@@ -47,9 +54,9 @@ proxy configuration. Leave `VITE_API_BASE_URL` empty to use the Vite proxy for
 directly.
 
 **Mode select.** After sign-in the app lands on a home screen listing game
-modes. Meaning Match, the Rating Lab, and the Perception Ladder are playable.
-Mode switching is plain view state in `src/App.tsx` (no router); the registry
-lives in `src/modes.ts`.
+modes. Meaning Match, Rating Lab, Perception Ladder, and Word Mint are
+playable. Mode switching is plain view state in `src/App.tsx` (no router);
+the registry lives in `src/modes.ts`.
 
 **Perception Ladder.** The Choosing Task served one modality "floor" at a time,
 in hierarchy order (Sound → Sight → Touch → Inner states). A vertical floor
@@ -97,7 +104,8 @@ session start. The backend then serves 2 practice rounds (`practice: true`,
 p-prefix stimuli) before scored round 1. Practice rounds show a "Practice
 round" header with a "Not scored" badge instead of the round counter and score
 readout; feedback works exactly as in scored rounds, but nothing is persisted
-and scored play still begins at "Round 1 / 30" with the score at 0.
+and scored play still begins at "Round 1 / 21" (a stratified 21-round session:
+7 auditory, 7 visual, 7 interoceptive) with the score at 0.
 
 **Leaderboard.** `GET /api/leaderboard?page&size` returns a paginated wrapper
 (`entries`, `page`, `size`, `totalElements`, `totalPages`). Entries rank each
@@ -169,8 +177,9 @@ Spec: `docs/specs/SPEC-stats-dashboard.md`.
 
 ```bash
 pnpm dev
-pnpm build
+pnpm lint
 pnpm test
+pnpm build
 pnpm preview
 node scripts/verify-presentation-logic.mjs
 node scripts/verify-token-purity.mjs
